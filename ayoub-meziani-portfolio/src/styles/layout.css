@@ -1,0 +1,206 @@
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* Header ------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+}
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--rule);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 4.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.nav {
+  margin-left: auto;
+}
+.nav-list {
+  display: flex;
+  gap: 0.25rem;
+}
+.nav-link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.nav-link:hover,
+.nav-link[aria-current] {
+  color: var(--text);
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
+}
+.header-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.2s, background-color 0.2s;
+}
+.icon-btn:hover {
+  color: var(--text);
+  background: var(--bg-raised);
+}
+.menu-toggle {
+  display: none;
+}
+.menu-bars,
+.menu-bars::before {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease);
+}
+.menu-bars {
+  position: relative;
+  transform: translateY(-3px);
+}
+.menu-bars::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+}
+.menu-open .menu-bars {
+  transform: translateY(0) rotate(45deg);
+}
+.menu-open .menu-bars::before {
+  transform: translateY(-6px) rotate(-90deg);
+}
+
+@media (max-width: 859px) {
+  .menu-toggle {
+    display: grid;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+  .nav {
+    position: fixed;
+    inset: 4.25rem 0 auto 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s, transform 0.3s var(--ease), visibility 0s 0.3s;
+  }
+  .menu-open .nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.25s, transform 0.3s var(--ease);
+  }
+  .nav-list {
+    flex-direction: column;
+    padding: 0.75rem var(--gutter) 1.5rem;
+  }
+  .nav-link {
+    padding: 0.9rem 0;
+    font-size: var(--step-1);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-link::after {
+    display: none;
+  }
+  .menu-open .site-header {
+    background: var(--bg);
+  }
+}
+
+/* Sections ----------------------------------------------------------------- */
+.section {
+  padding-block: var(--space-section) 0;
+}
+.section-head {
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  max-width: 40rem;
+}
+.section-title {
+  font-size: var(--step-3);
+  letter-spacing: -0.02em;
+}
+.section-lede {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: var(--step-1);
+  max-width: 36rem;
+}
+
+/* Footer ------------------------------------------------------------------- */
+.site-footer {
+  margin-top: var(--space-section);
+  border-top: 1px solid var(--rule);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Reveal (only added when motion is allowed and JS runs) -------------------- */
+.can-reveal .project,
+.can-reveal .principle,
+.can-reveal .exp-group,
+.can-reveal .matrix-wrap {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.can-reveal .is-in {
+  opacity: 1;
+  transform: none;
+}
