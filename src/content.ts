@@ -15,7 +15,7 @@ export const site = {
   github: 'https://github.com/Ayoub-Meziani',
   githubHandle: 'Ayoub-Meziani',
   // Add a verified profile URL here to show LinkedIn in the hero and contact sections.
-  linkedin: '' as string,
+  linkedin: 'https://www.linkedin.com/in/ayoub-meziani-6783992a2' as string,
   availability: 'Open to internships and junior roles',
 };
 
@@ -73,7 +73,10 @@ export const projects: Project[] = [
       'Turning the academy’s real operational workflows into software without breaking them',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'TanStack', 'Cloudflare Workers', 'Supabase', 'PostgreSQL', 'Edge Functions'],
-    links: [{ label: 'Visit qabas.academy', href: 'https://qabas.academy/' }],
+    links: [
+      { label: 'Visit qabas.academy', href: 'https://qabas.academy/' },
+      { label: 'Project overview on GitHub', href: 'https://github.com/Ayoub-Meziani/qabas-lms-showcase' },
+    ],
     note: 'Live in production. The source code is private.',
   },
   {
@@ -117,7 +120,10 @@ export const projects: Project[] = [
       'Keeping a lively, animated storefront fast on ordinary phones',
     ],
     stack: ['JavaScript', 'Vite', 'GSAP', 'Cloudflare Workers', 'Supabase', 'PostgreSQL'],
-    links: [{ label: 'Visit the shop', href: 'https://maher-shop.shopwithmaher1.workers.dev/' }],
+    links: [
+      { label: 'Visit the shop', href: 'https://maher-shop.shopwithmaher1.workers.dev/' },
+      { label: 'Project overview on GitHub', href: 'https://github.com/Ayoub-Meziani/el-maher-shop-showcase' },
+    ],
     note: 'Live in production. The source code is private.',
   },
   {
